@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Victor MVONE – Numérisation industrielle, projets techniques et énergie</title>
+<meta name="description" content="Portfolio de Victor MVONE : numérisation industrielle, automatisme, gestion de projet technique, énergie et formation. Basé à Lyon, disponible en France.">
+<style>
+:root{--bg:#070f1d;--bg2:#0d1b33;--card:#10223f;--line:#22385c;--acc:#ff7a1a;--acc2:#ffb35c;--txt:#e8eef9;--mut:#9fb0cc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:100}
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,15,29,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:.7rem 5%}
+.logo{font-weight:800;letter-spacing:1px}.logo span{color:var(--acc)}
+nav ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0}
+nav a{display:block;color:var(--mut);text-decoration:none;padding:.4rem .9rem;border-radius:20px;font-size:.92rem;cursor:pointer;transition:.3s}
+nav a:hover{color:#fff;background:#16294a}nav a.on{color:#fff;background:var(--acc)}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);background:#0a1830}
+.ticker div{display:inline-block;padding:.35rem 0;animation:scroll 32s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+.ticker span{display:inline-block;margin:0 1.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:2px;color:var(--acc2)}
+.ticker span::after{content:"◆";margin-left:2.8rem;color:var(--acc);font-size:.6rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.badge{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:.6rem;background:rgba(16,34,63,.92);border:1px solid var(--acc);border-radius:40px;padding:.55rem 1rem .55rem .6rem;font-size:.82rem;box-shadow:0 8px 30px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+.badge .pin{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;position:relative}
+.badge .pin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.badge b{display:block;line-height:1.1}.badge small{color:var(--mut)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;gap:3rem;flex-wrap:wrap;padding:9rem 5% 4rem;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;transition:transform .3s}
+.b-1{width:420px;height:420px;background:#1d56c9;top:-80px;left:-100px}.b-2{width:360px;height:360px;background:var(--acc);bottom:-100px;right:5%;opacity:.25}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:.15;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);z-index:0}
+.hero .t,.hero .ph{position:relative;z-index:1}.hero .t{flex:1;min-width:290px}
+.kicker{color:var(--acc);font-weight:700;letter-spacing:3px;font-size:.8rem}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.05;margin:.6rem 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.3rem;color:#fff;min-height:2rem}.role i{color:var(--acc);font-style:normal;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:600px;color:var(--mut);font-size:1.1rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600;margin:.5rem .7rem .5rem 0;transition:.25s;cursor:pointer}
+.b1{background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(255,122,26,.35)}.b2{border:2px solid var(--line);color:#fff}
+.btn:hover{transform:translateY(-3px)}.b2:hover{border-color:var(--acc)}
+.ph{width:270px;height:270px;position:relative}
+.ph .ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed var(--acc);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{width:100%;height:100%;border-radius:50%;border:4px solid var(--acc);background:#16294a center/cover;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:.85rem}
+.scroll{position:absolute;bottom:20px;left:50%;color:var(--mut);font-size:.75rem;letter-spacing:2px;animation:bob 1.8s infinite;z-index:1}
+@keyframes bob{50%{transform:translateY(8px)}}
+section{padding:6rem 5%;max-width:1200px;margin:auto;position:relative}
+h2.st{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .4rem}
+h2.st small{display:block;color:var(--acc);font-size:.8rem;letter-spacing:3px;margin-bottom:.3rem}
+.bar{height:4px;width:0;background:var(--acc);border-radius:3px;margin:.4rem 0 2.2rem;transition:width 1s .3s}
+.on .bar{width:70px}
+.tag{display:inline-block;background:#16294a;color:var(--acc2);border:1px solid var(--line);border-radius:20px;padding:.15rem .75rem;font-size:.78rem;margin:.18rem .15rem .18rem 0}
+.rev{opacity:0;transform:translateY(50px) scale(.98);transition:opacity .9s,transform .9s}.rev.on{opacity:1;transform:none}
+.rev.l{transform:translateX(-60px)}.rev.r{transform:translateX(60px)}.rev.on.l,.rev.on.r{transform:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.pc{position:relative;background:linear-gradient(160deg,var(--card),#0b1a31);border:1px solid var(--line);border-radius:14px;padding:1.5rem;cursor:pointer;overflow:hidden;transition:.35s;opacity:0;transform:translateY(40px)}
+.on .pc{opacity:1;transform:none}
+.pc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--acc);transition:width .4s}
+.pc:hover{transform:translateY(-8px)!important;border-color:var(--acc);box-shadow:0 14px 40px rgba(0,0,0,.45)}.pc:hover::before{width:100%}
+.pc .n{font-size:2.4rem;font-weight:800;color:#1b3159}.pc h3{margin:.1rem 0 .6rem;font-size:1.15rem}
+.pc .more{display:inline-block;margin-top:.8rem;color:var(--acc);font-size:.85rem;transition:.3s}.pc:hover .more{transform:translateX(6px)}
+.modal{position:fixed;inset:0;background:rgba(3,8,18,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+.modal.open{display:flex;animation:fade .3s}.mb{background:var(--card);border:1px solid var(--acc);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:2rem;position:relative;animation:pop .4s}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}
+.mb h3{font-size:1.5rem;margin:0 0 .5rem}.mb dt{color:var(--acc);font-weight:700;margin-top:1rem;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}.mb dd{margin:.2rem 0 0;color:#d6e0f2}
+.mb img{width:100%;border-radius:10px;margin-top:1rem;background:#fff}
+.x{position:absolute;top:12px;right:14px;background:#16294a;border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:.3s}.x:hover{background:var(--acc);transform:rotate(90deg)}
+.todo{color:#ffcf8a;background:#3a2a10;padding:.1rem .45rem;border-radius:4px;font-size:.85em}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;margin-bottom:2.5rem}
+.rg{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem .8rem;transition:.35s;opacity:0;transform:scale(.85)}
+.on .rg{opacity:1;transform:none}.rg:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--acc);box-shadow:0 0 30px rgba(255,122,26,.25)}
+.rg svg{width:110px;height:110px;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:9}
+.rg .tr{stroke:#1b3159}.rg .fg{stroke:url(#g);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.rg .v{position:relative;margin-top:-72px;height:72px;font-size:1.4rem;font-weight:800;display:grid;place-items:center}
+.rg p{margin:.9rem 0 0;font-size:.88rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{padding:.5rem 1rem;border-radius:30px;background:#10223f;border:1px solid var(--line);opacity:0;transform:translateY(20px) scale(.8);transition:.5s;cursor:default}
+.on .chip{opacity:1;transform:none}.chip:hover{background:var(--acc);color:#fff;transform:translateY(-4px) scale(1.06);border-color:var(--acc)}
+.sub{color:var(--acc);letter-spacing:2px;font-size:.8rem;text-transform:uppercase;margin:1.8rem 0 .8rem}
+.tl{position:relative;padding-left:2rem}.tl::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:6px;top:0;width:2px;height:0;background:var(--acc);transition:height 2.5s}.on .tl::after{height:100%}
+.ti{position:relative;margin-bottom:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.2rem;opacity:0;transform:translateX(-30px);transition:.6s}
+.on .ti{opacity:1;transform:none}.ti::before{content:"";position:absolute;left:-2.1rem;top:1.2rem;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.ti:hover{border-color:var(--acc);transform:translateX(8px)}.ti span{color:var(--mut);font-size:.88rem}
+.contact{text-align:center;background:linear-gradient(135deg,#0d2347,#14305c);border:1px solid var(--line);border-radius:24px;padding:3.5rem 1.5rem}
+.contact a.m{color:var(--acc2);font-size:1.2rem}footer{text-align:center;color:var(--mut);padding:2rem;font-size:.85rem}
+@media(max-width:760px){nav ul{gap:0}nav a{padding:.35rem .5rem;font-size:.75rem}.logo{display:none}.hero{padding-top:8rem;text-align:center;justify-content:center}.badge{font-size:.7rem;right:8px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.pc,.rg,.chip,.ti{opacity:1;transform:none}}
+</style></head><body>
+<div id="prog"></div>
+<header class="top"><nav><div class="logo">V<span>.</span>MVONE</div>
+<ul><li><a data-t="apropos">À propos</a></li><li><a data-t="projets">Projets</a></li><li><a data-t="competences">Compétences</a></li><li><a data-t="parcours">Parcours</a></li><li><a data-t="contact">Contact</a></li></ul></nav>
+<div class="ticker"><div id="tk"></div></div></header>
+
+<div class="badge"><div class="pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div><div><b>Basé à Lyon</b><small>Disponible partout en France</small></div></div>
+
+<header class="hero" id="accueil"><div class="grid-bg"></div><div class="blob b-1"></div><div class="blob b-2"></div>
+<div class="t"><div class="kicker">NUMÉRISATION INDUSTRIELLE · PROJETS TECHNIQUES · ÉNERGIE</div>
+<h1>Victor <em>MVONE</em></h1>
+<div class="role"><span id="role"></span><i>|</i></div>
+<p class="lead">Je relie le terrain, les systèmes et les équipes pour rendre les installations industrielles plus fiables, plus efficaces et mieux pilotées.</p>
+<a class="btn b1" data-t="projets">Voir mes projets</a><a class="btn b2" href="CV_Victor_MVONE.pdf" download>Télécharger mon CV</a></div>
+<div class="ph"><div class="ring"></div><div class="photo" id="photo">Ajouter photo<br>(photo.jpg)</div></div>
+<div class="scroll">DÉFILER ↓</div></header>
+
+<section id="apropos" class="rev l"><h2 class="st"><small>01 · PROFIL</small>À propos</h2><div class="bar"></div>
+<p>Je suis en alternance au titre d'Expert en Numérisation Industrielle, avec un parcours à la croisée de l'industrie, de l'énergie et du numérique. J'ai exploité des installations de production d'énergie (Dalkia), conçu et mis en service des équipements automatisés (Clarins) et coordonné un projet de standardisation des interfaces homme-machine sur un site pharmaceutique.</p>
+<p>Ce parcours m'a appris à diagnostiquer, à structurer un projet, à travailler avec des prestataires et à former des équipes. J'aime relier les données, les systèmes et les personnes pour améliorer la performance, la qualité et la sécurité. Je suis ouvert aux opportunités en numérisation industrielle, gestion de projet technique, énergie, maintenance, qualité et formation.</p></section>
+
+<section id="projets" class="rev"><h2 class="st"><small>02 · RÉALISATIONS</small>Projets</h2><div class="bar"></div>
+<div class="pgrid" id="pg"></div></section>
+
+<section id="competences" class="rev r"><h2 class="st"><small>03 · EXPERTISE</small>Compétences</h2><div class="bar"></div>
+<svg width="0" height="0"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs></svg>
+<div class="rings" id="rings"></div>
+<div class="sub">Transversales</div><div class="chips" id="c1"></div>
+<div class="sub">Normes et outils</div><div class="chips" id="c2"></div>
+<p style="color:var(--mut);font-size:.8rem;margin-top:1.5rem">Niveaux indicatifs.</p></section>
+
+<section id="parcours" class="rev l"><h2 class="st"><small>04 · TRAJECTOIRE</small>Parcours</h2><div class="bar"></div><div class="tl" id="tl"></div></section>
+
+<section id="contact" class="rev"><div class="contact"><h2 class="st" style="margin-bottom:1rem">Travaillons ensemble</h2>
+<p>Ouvert aux opportunités en numérisation industrielle, projets techniques, énergie et maintenance.<br>Basé à Lyon, disponible partout en France.</p>
+<p><a class="m" href="mailto:mvonevictor@gmail.com">mvonevictor@gmail.com</a> · <a class="m" href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">LinkedIn</a></p>
+<a class="btn b1" href="CV_Victor_MVONE.pdf" download>Télécharger mon CV</a></div></section>
+<footer>© 2026 Victor MVONE</footer>
+
+<div class="modal" id="md"><div class="mb"><button class="x" id="mx" aria-label="Fermer">✕</button><div id="mc"></div></div></div>
+
+<script>
+const domaines=["Numérisation industrielle","Automatisme et supervision","Gestion de projet","Énergie et efficacité énergétique","Maintenance et exploitation","Qualité et qualification","Formation et transmission"];
+const tk=document.getElementById('tk');const row=domaines.map(d=>'<span>'+d+'</span>').join('');tk.innerHTML=row+row+row+row;
+const projets=[
+{t:"Standardisation du core modèle IHM",k:["Sanofi Marcy-l'Étoile","IHM/SCADA","ISA-101","ISA-95","Siemens","Base de données"],
+d:[["Contexte","Sur le site de Marcy-l'Étoile (Lyon), les interfaces différaient selon les machines. Il n'existait pas de standard, et la qualification prenait beaucoup de temps."],["Objectifs","Standardiser les objets, les faceplates, le modèle de données, les alarmes, les couleurs, l'audit trail, les rapports et les cycles."],["Mon rôle","Coordination avec le prestataire, rédaction des spécifications, validation et tests."],["Périmètre","Autoclave, machine à laver et cabine de lavage, de mi-octobre 2026 à mi-mars 2027."],["Outils et normes","Logiciel IHM/SCADA, automates Siemens, base de données, ISA-101 et ISA-95."],["Livrables","Spécifications, bibliothèque d'objets standard et protocole de tests."],["Résultats attendus","Moins de temps de développement et de qualification, moins d'écarts, un meilleur retour sur investissement. <span class='todo'>À chiffrer : % ou jours gagnés, ROI</span>"]],
+img:"schema_architecture.png"},
+{t:"Automates, IHM et robots – Clarins",k:["Troyes","TIA Portal","Fanuc","Sécurité machine"],
+d:[["Contexte","Alternance Automaticien/Robotique à Troyes (2024-2025)."],["Réalisations","Conception et programmation d'automates et d'IHM, mise en service d'équipements (robots, systèmes fluidiques, lignes de production), intégration d'ARU, serrures et automates de sécurité."],["Résultats","Formation des opérateurs aux systèmes et aux robots. <span class='todo'>À compléter : chiffres</span>"]]},
+{t:"Exploitation de chaufferie biomasse",k:["Dalkia","Efficacité énergétique","Maintenance"],
+d:[["Contexte","Technicien d'exploitation / chef de quart, Dalkia Biomasse Tours (2022-2024)."],["Réalisations","Diagnostic des installations, optimisation des consommations d'énergie, gestion des interventions de conduite, de maintenance et de contrôle."]]},
+{t:"Installation photovoltaïque",k:["IUT GEII Tours","Énergie solaire"],
+d:[["Réalisations","Étude des besoins énergétiques, dimensionnement et câblage de l'installation, réalisation d'une maquette."]]},
+{t:"Banc de test automatisé",k:["SRT Microcéramique","Stage 2022"],
+d:[["Réalisations","Mise en place d'un banc de test automatisé pour condensateurs et d'un dispositif automatique de remplissage d'outillage."]]}];
+const pg=document.getElementById('pg');
+projets.forEach((p,i)=>{const c=document.createElement('article');c.className='pc';c.style.transitionDelay=(i*.12)+'s';c.tabIndex=0;
+c.innerHTML='<div class="n">0'+(i+1)+'</div><h3>'+p.t+'</h3>'+p.k.map(x=>'<span class="tag">'+x+'</span>').join('')+'<br><span class="more">Voir le détail →</span>';
+const o=()=>openP(i);c.addEventListener('click',o);c.addEventListener('keydown',e=>{if(e.key==='Enter')o()});pg.appendChild(c)});
+const md=document.getElementById('md'),mc=document.getElementById('mc');
+function openP(i){const p=projets[i];mc.innerHTML='<h3>'+p.t+'</h3>'+p.k.map(x=>'<span class="tag">'+x+'</span>').join('')+'<dl>'+p.d.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>'+(p.img?'<img src="'+p.img+'" alt="Schéma d\'architecture : machines, automates Siemens, IHM/SCADA, base de données, équipe d\'ingénierie">':'');md.classList.add('open');document.body.style.overflow='hidden'}
+function closeP(){md.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('mx').onclick=closeP;md.addEventListener('click',e=>{if(e.target===md)closeP()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+const sk=[["Automates",90],["IHM / supervision",85],["Gestion de projet",80],["Robotique & vision",75],["Énergie",75],["Conception CAO",70]];
+document.getElementById('rings').innerHTML=sk.map((s,i)=>'<div class="rg" style="transition-delay:'+(i*.12)+'s"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46" data-v="'+s[1]+'"/></svg><div class="v" data-n="'+s[1]+'">0%</div><p>'+s[0]+'</p></div>').join('');
+const fill=(id,l)=>document.getElementById(id).innerHTML=l.map((x,i)=>'<span class="chip" style="transition-delay:'+(i*.07)+'s">'+x+'</span>').join('');
+fill('c1',["Coordination de prestataires","Rédaction de spécifications","Validation et tests","Diagnostic technique","Formation des équipes","Communication","Esprit d'équipe"]);
+fill('c2',["TIA Portal","Unity Pro","Cognex In-Sight","Fanuc","ISA-101","ISA-95","Grafcet","SFC · Ladder · ST · C/C++","AutoCAD","SolidWorks","EasyEDA","LTspice · Multisim","Pack Office"]);
+const tl=[["Alternant Expert en Numérisation Industrielle (ENI)","Alternance en cours"],["Licence pro Automatisme, Robotique et Industrie du futur","IUT de Reims · 2024-2025"],["Automaticien / Robotique – Clarins","Troyes · 2024-2025"],["Technicien d'exploitation / Chef de quart – Dalkia Biomasse","Tours · 2022-2024"],["Mention complémentaire Technicien des Services à l'Énergie","Campus Dalkia, Lille · 2022-2023"],["BUT Génie Électrique et Informatique Industrielle","IUT de Tours · 2019-2022"],["Bac F2 Génie Électronique","Lycée Jean Fidèle Otando, Port-Gentil (Gabon) · 2018-2019"]];
+document.getElementById('tl').innerHTML=tl.map((x,i)=>'<div class="ti" style="transition-delay:'+(i*.15)+'s"><b>'+x[0]+'</b><br><span>'+x[1]+'</span></div>').join('');
+function counters(s){s.querySelectorAll('.fg').forEach(c=>{c.style.strokeDashoffset=289*(1-c.dataset.v/100)});s.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n;let v=0;const t=setInterval(()=>{v+=2;if(v>=n){v=n;clearInterval(t)}e.textContent=v+'%'},25)})}
+const secs=document.querySelectorAll('.rev');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!x.target.classList.contains('on')){x.target.classList.add('on');if(x.target.id==='competences')counters(x.target)}}),{threshold:.12});secs.forEach(s=>io.observe(s))}else{secs.forEach(s=>s.classList.add('on'));counters(document.getElementById('competences'))}
+document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.t);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'})}));
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let cur='';document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s.id});links.forEach(l=>l.classList.toggle('on',l.dataset.t===cur))});
+document.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*40,y=(e.clientY/innerHeight-.5)*40;document.querySelector('.b-1').style.transform='translate('+x+'px,'+y+'px)';document.querySelector('.b-2').style.transform='translate('+(-x)+'px,'+(-y)+'px)'});
+const roles=["Expert en numérisation industrielle","Coordinateur de projets techniques","Automatisme et supervision","Énergie et efficacité énergétique"];let ri=0,ci=0,del=false;const re=document.getElementById('role');
+(function type(){const w=roles[ri];ci+=del?-1:1;re.textContent=w.slice(0,ci);let d=del?35:70;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(type,d)})();
+const ph=document.getElementById('photo'),im=new Image();im.onload=()=>{ph.style.backgroundImage='url(photo.jpg)';ph.textContent=''};im.src='photo.jpg';
+</script></body></html>
