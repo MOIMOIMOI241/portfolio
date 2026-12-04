@@ -3,9 +3,10 @@
 <title>Victor MVONE – Numérisation industrielle, projets techniques et énergie</title>
 <meta name="description" content="Portfolio de Victor MVONE : numérisation industrielle, automatisme, gestion de projet technique, énergie et formation. Basé à Lyon, disponible en France.">
 <style>
-:root{--bg:#070f1d;--bg2:#0d1b33;--card:#10223f;--line:#22385c;--acc:#ff7a1a;--acc2:#ffb35c;--txt:#e8eef9;--mut:#9fb0cc}
+:root{--bg:#070f1d;--card:#10223f;--line:#22385c;--acc:#ff7a1a;--acc2:#ffb35c;--txt:#e8eef9;--mut:#9fb0cc}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:100}
 header.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,15,29,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;justify-content:space-between;align-items:center;padding:.7rem 5%}
@@ -50,6 +51,7 @@ h2.st small{display:block;color:var(--acc);font-size:.8rem;letter-spacing:3px;ma
 .bar{height:4px;width:0;background:var(--acc);border-radius:3px;margin:.4rem 0 2.2rem;transition:width 1s .3s}
 .on .bar{width:70px}
 .tag{display:inline-block;background:#16294a;color:var(--acc2);border:1px solid var(--line);border-radius:20px;padding:.15rem .75rem;font-size:.78rem;margin:.18rem .15rem .18rem 0}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;color:var(--mut);font-size:.86rem;margin:.2rem 0 .6rem}.meta span{display:inline-flex;align-items:center;gap:.4rem}.meta .i{color:var(--acc)}
 .rev{opacity:0;transform:translateY(50px) scale(.98);transition:opacity .9s,transform .9s}.rev.on{opacity:1;transform:none}
 .rev.l{transform:translateX(-60px)}.rev.r{transform:translateX(60px)}.rev.on.l,.rev.on.r{transform:none}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
@@ -57,35 +59,37 @@ h2.st small{display:block;color:var(--acc);font-size:.8rem;letter-spacing:3px;ma
 .on .pc{opacity:1;transform:none}
 .pc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--acc);transition:width .4s}
 .pc:hover{transform:translateY(-8px)!important;border-color:var(--acc);box-shadow:0 14px 40px rgba(0,0,0,.45)}.pc:hover::before{width:100%}
-.pc .n{font-size:2.4rem;font-weight:800;color:#1b3159}.pc h3{margin:.1rem 0 .6rem;font-size:1.15rem}
+.pc .n{font-size:2.4rem;font-weight:800;color:#1b3159}.pc h3{margin:.1rem 0 .3rem;font-size:1.15rem}
 .pc .more{display:inline-block;margin-top:.8rem;color:var(--acc);font-size:.85rem;transition:.3s}.pc:hover .more{transform:translateX(6px)}
 .modal{position:fixed;inset:0;background:rgba(3,8,18,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
 .modal.open{display:flex;animation:fade .3s}.mb{background:var(--card);border:1px solid var(--acc);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:2rem;position:relative;animation:pop .4s}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}
-.mb h3{font-size:1.5rem;margin:0 0 .5rem}.mb dt{color:var(--acc);font-weight:700;margin-top:1rem;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}.mb dd{margin:.2rem 0 0;color:#d6e0f2}
+.mb h3{font-size:1.5rem;margin:0 0 .3rem}.mb dt{color:var(--acc);font-weight:700;margin-top:1rem;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}.mb dd{margin:.2rem 0 0;color:#d6e0f2}
 .mb img{width:100%;border-radius:10px;margin-top:1rem;background:#fff}
 .x{position:absolute;top:12px;right:14px;background:#16294a;border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:.3s}.x:hover{background:var(--acc);transform:rotate(90deg)}
 .todo{color:#ffcf8a;background:#3a2a10;padding:.1rem .45rem;border-radius:4px;font-size:.85em}
-.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;margin-bottom:2.5rem}
-.rg{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem .8rem;transition:.35s;opacity:0;transform:scale(.85)}
-.on .rg{opacity:1;transform:none}.rg:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--acc);box-shadow:0 0 30px rgba(255,122,26,.25)}
-.rg svg{width:110px;height:110px;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:9}
-.rg .tr{stroke:#1b3159}.rg .fg{stroke:url(#g);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
-.rg .v{position:relative;margin-top:-72px;height:72px;font-size:1.4rem;font-weight:800;display:grid;place-items:center}
-.rg p{margin:.9rem 0 0;font-size:.88rem;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem}
-.chip{padding:.5rem 1rem;border-radius:30px;background:#10223f;border:1px solid var(--line);opacity:0;transform:translateY(20px) scale(.8);transition:.5s;cursor:default}
-.on .chip{opacity:1;transform:none}.chip:hover{background:var(--acc);color:#fff;transform:translateY(-4px) scale(1.06);border-color:var(--acc)}
-.sub{color:var(--acc);letter-spacing:2px;font-size:.8rem;text-transform:uppercase;margin:1.8rem 0 .8rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.tab{display:inline-flex;align-items:center;gap:.4rem;background:#10223f;color:var(--mut);border:1px solid var(--line);border-radius:30px;padding:.35rem .9rem;cursor:pointer;font-size:.82rem;transition:.3s;font-family:inherit}
+.tab:hover{color:#fff;border-color:var(--acc)}.tab.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 6px 18px rgba(255,122,26,.3)}
+.count{color:var(--mut);margin-bottom:.9rem;font-size:.88rem}.count b{color:var(--acc);font-size:1.2rem}
+.tiles{display:flex;flex-wrap:wrap;gap:.55rem;align-items:flex-start}
+.tile{position:relative;display:inline-flex;flex-direction:column;background:#10223f;border:1px solid var(--line);border-radius:12px;padding:.45rem .8rem;overflow:hidden;cursor:default;outline:none;transition:.3s;animation:tin .45s both;max-width:100%}
+@keyframes tin{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.tile .h{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:.88rem;white-space:nowrap}.tile .h .i{color:var(--acc);font-size:1rem}
+.tile small{color:var(--mut);font-size:.76rem;line-height:1.35;max-height:0;opacity:0;transition:max-height .35s,opacity .35s,margin .35s;max-width:230px}
+.tile:hover,.tile:focus{border-color:var(--acc);background:#14294d;box-shadow:0 8px 22px rgba(255,122,26,.18);transform:translateY(-3px)}
+.tile:hover small,.tile:focus small{max-height:5rem;opacity:1;margin-top:.35rem}
 .tl{position:relative;padding-left:2rem}.tl::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
 .tl::after{content:"";position:absolute;left:6px;top:0;width:2px;height:0;background:var(--acc);transition:height 2.5s}.on .tl::after{height:100%}
-.ti{position:relative;margin-bottom:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.2rem;opacity:0;transform:translateX(-30px);transition:.6s}
+.ti{position:relative;margin-bottom:1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.2rem;opacity:0;transform:translateX(-30px);transition:.6s}
 .on .ti{opacity:1;transform:none}.ti::before{content:"";position:absolute;left:-2.1rem;top:1.2rem;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
-.ti:hover{border-color:var(--acc);transform:translateX(8px)}.ti span{color:var(--mut);font-size:.88rem}
+.ti:hover{border-color:var(--acc);transform:translateX(8px)}.ti b{display:block}.ti .meta{margin:.3rem 0 0}
 .contact{text-align:center;background:linear-gradient(135deg,#0d2347,#14305c);border:1px solid var(--line);border-radius:24px;padding:3.5rem 1.5rem}
-.contact a.m{color:var(--acc2);font-size:1.2rem}footer{text-align:center;color:var(--mut);padding:2rem;font-size:.85rem}
+.cl{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.2rem 0}
+.cl a{display:inline-flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none;background:#0a1830;border:1px solid var(--line);border-radius:30px;padding:.6rem 1.2rem;transition:.3s}.cl a .i{color:var(--acc);transition:.3s}.cl a:hover{border-color:var(--acc);background:var(--acc);transform:translateY(-3px)}.cl a:hover .i{color:#fff}
+footer{text-align:center;color:var(--mut);padding:2rem;font-size:.85rem}
 @media(max-width:760px){nav ul{gap:0}nav a{padding:.35rem .5rem;font-size:.75rem}.logo{display:none}.hero{padding-top:8rem;text-align:center;justify-content:center}.badge{font-size:.7rem;right:8px;bottom:8px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.pc,.rg,.chip,.ti{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.pc,.ti{opacity:1;transform:none}}
 </style></head><body>
 <div id="prog"></div>
 <header class="top"><nav><div class="logo">V<span>.</span>MVONE</div>
@@ -111,55 +115,107 @@ h2.st small{display:block;color:var(--acc);font-size:.8rem;letter-spacing:3px;ma
 <div class="pgrid" id="pg"></div></section>
 
 <section id="competences" class="rev r"><h2 class="st"><small>03 · EXPERTISE</small>Compétences</h2><div class="bar"></div>
-<svg width="0" height="0"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs></svg>
-<div class="rings" id="rings"></div>
-<div class="sub">Transversales</div><div class="chips" id="c1"></div>
-<div class="sub">Normes et outils</div><div class="chips" id="c2"></div>
-<p style="color:var(--mut);font-size:.8rem;margin-top:1.5rem">Niveaux indicatifs.</p></section>
+<div class="count"><b id="cnt">0</b> outils et savoir-faire · survole ou touche une compétence pour le détail</div>
+<div class="tabs" id="tabs"></div><div class="tiles" id="tiles"></div></section>
 
 <section id="parcours" class="rev l"><h2 class="st"><small>04 · TRAJECTOIRE</small>Parcours</h2><div class="bar"></div><div class="tl" id="tl"></div></section>
 
 <section id="contact" class="rev"><div class="contact"><h2 class="st" style="margin-bottom:1rem">Travaillons ensemble</h2>
 <p>Ouvert aux opportunités en numérisation industrielle, projets techniques, énergie et maintenance.<br>Basé à Lyon, disponible partout en France.</p>
-<p><a class="m" href="mailto:mvonevictor@gmail.com">mvonevictor@gmail.com</a> · <a class="m" href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">LinkedIn</a></p>
+<div class="cl"><a href="mailto:mvonevictor@gmail.com"><i data-i="mail"></i>mvonevictor@gmail.com</a><a href="tel:+33752403168"><i data-i="phone"></i>07 52 40 31 68</a><a href="https://www.linkedin.com/in/victor-mvone-8501a31a4" target="_blank" rel="noopener"><i data-i="linkedin"></i>LinkedIn</a></div>
 <a class="btn b1" href="CV_Victor_MVONE.pdf" download>Télécharger mon CV</a></div></section>
 <footer>© 2026 Victor MVONE</footer>
 
 <div class="modal" id="md"><div class="mb"><button class="x" id="mx" aria-label="Fermer">✕</button><div id="mc"></div></div></div>
 
 <script>
+const P={
+building:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+mail:'<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
+phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+code:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+zap:'<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+box:'<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',
+sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>'};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';
+document.querySelectorAll('i[data-i]').forEach(e=>{e.outerHTML=ic(e.dataset.i)});
 const domaines=["Numérisation industrielle","Automatisme et supervision","Gestion de projet","Énergie et efficacité énergétique","Maintenance et exploitation","Qualité et qualification","Formation et transmission"];
 const tk=document.getElementById('tk');const row=domaines.map(d=>'<span>'+d+'</span>').join('');tk.innerHTML=row+row+row+row;
+const meta=(e,v,d)=>'<div class="meta"><span>'+ic('building')+e+'</span><span>'+ic('pin')+v+'</span><span>'+ic('cal')+d+'</span></div>';
 const projets=[
-{t:"Standardisation du core modèle IHM",k:["Sanofi Marcy-l'Étoile","IHM/SCADA","ISA-101","ISA-95","Siemens","Base de données"],
-d:[["Contexte","Sur le site de Marcy-l'Étoile (Lyon), les interfaces différaient selon les machines. Il n'existait pas de standard, et la qualification prenait beaucoup de temps."],["Objectifs","Standardiser les objets, les faceplates, le modèle de données, les alarmes, les couleurs, l'audit trail, les rapports et les cycles."],["Mon rôle","Coordination avec le prestataire, rédaction des spécifications, validation et tests."],["Périmètre","Autoclave, machine à laver et cabine de lavage, de mi-octobre 2026 à mi-mars 2027."],["Outils et normes","Logiciel IHM/SCADA, automates Siemens, base de données, ISA-101 et ISA-95."],["Livrables","Spécifications, bibliothèque d'objets standard et protocole de tests."],["Résultats attendus","Moins de temps de développement et de qualification, moins d'écarts, un meilleur retour sur investissement. <span class='todo'>À chiffrer : % ou jours gagnés, ROI</span>"]],
+{t:"Standardisation du core modèle IHM",e:"Sanofi",v:"Marcy-l'Étoile (Lyon)",d:"Oct. 2026 – mars 2027",k:["IHM/SCADA","ISA-101","ISA-95","Siemens","Base de données"],
+f:[["Rôle","Coordination avec le prestataire, rédaction des spécifications, validation et tests."],["Périmètre","Autoclave, machine à laver et cabine de lavage. Les interfaces différaient selon les machines, sans standard, avec un long temps de qualification. Le projet standardise les objets, les faceplates, le modèle de données, les alarmes, les couleurs, l'audit trail, les rapports et les cycles."],["Outils et normes","Logiciel IHM/SCADA, automates Siemens, base de données, ISA-101 et ISA-95."],["Livrables","Spécifications, bibliothèque d'objets standard et protocole de tests."],["Résultats attendus","Moins de temps de développement et de qualification, moins d'écarts, un meilleur retour sur investissement. <span class='todo'>À chiffrer : % ou jours gagnés, ROI</span>"]],
 img:"schema_architecture.png"},
-{t:"Automates, IHM et robots – Clarins",k:["Troyes","TIA Portal","Fanuc","Sécurité machine"],
-d:[["Contexte","Alternance Automaticien/Robotique à Troyes (2024-2025)."],["Réalisations","Conception et programmation d'automates et d'IHM, mise en service d'équipements (robots, systèmes fluidiques, lignes de production), intégration d'ARU, serrures et automates de sécurité."],["Résultats","Formation des opérateurs aux systèmes et aux robots. <span class='todo'>À compléter : chiffres</span>"]]},
-{t:"Exploitation de chaufferie biomasse",k:["Dalkia","Efficacité énergétique","Maintenance"],
-d:[["Contexte","Technicien d'exploitation / chef de quart, Dalkia Biomasse Tours (2022-2024)."],["Réalisations","Diagnostic des installations, optimisation des consommations d'énergie, gestion des interventions de conduite, de maintenance et de contrôle."]]},
-{t:"Installation photovoltaïque",k:["IUT GEII Tours","Énergie solaire"],
-d:[["Réalisations","Étude des besoins énergétiques, dimensionnement et câblage de l'installation, réalisation d'une maquette."]]},
-{t:"Banc de test automatisé",k:["SRT Microcéramique","Stage 2022"],
-d:[["Réalisations","Mise en place d'un banc de test automatisé pour condensateurs et d'un dispositif automatique de remplissage d'outillage."]]}];
+{t:"Automates, IHM et robots",e:"Clarins",v:"Troyes",d:"Sept. 2024 – juil. 2025",k:["TIA Portal","Fanuc","Sécurité machine","Alternance"],
+f:[["Rôle","Automaticien/Robotique en alternance : conception et programmation d'automates et d'IHM, mise en service des équipements, formation des opérateurs."],["Périmètre","Robots, systèmes fluidiques et lignes de production, avec sécurité machine et conformité normative (ARU, serrures, automates de sécurité)."],["Outils et normes","Automates et IHM Siemens (TIA Portal), robots Fanuc, automates de sécurité."],["Livrables","Équipements automatisés mis en service, programmes d'automates et d'IHM, opérateurs formés aux systèmes et aux robots."],["Résultats attendus","<span class='todo'>À compléter : gains, nombre d'équipements, délais</span>"]]},
+{t:"Exploitation d'une centrale biomasse",e:"Dalkia Biomasse",v:"Tours",d:"Sept. 2022 – juil. 2024",k:["Chef de quart","Maintenance","Efficacité énergétique"],
+f:[["Rôle","Technicien d'exploitation et chef de quart : gestion des interventions de conduite, de surveillance et de contrôle, et des interventions de maintenance courante."],["Périmètre","Conduite et surveillance des installations de production d'énergie. Réglage et contrôle du fonctionnement des équipements, entretien et maintien des matériels."],["Outils et normes","Outils d'exploitation de la centrale, procédures de sécurité, environnementales et réglementaires."],["Livrables","Installations exploitées en continu, diagnostics du fonctionnement, matériels entretenus."],["Résultats attendus","Optimisation des consommations de combustible et d'énergie. <span class='todo'>À compléter : chiffres</span>"]]},
+{t:"Installation photovoltaïque",e:"IUT GEII",v:"Tours",d:"Depuis sept. 2021",k:["Énergie solaire","Dimensionnement","Maquette"],
+f:[["Rôle","Étude des besoins énergétiques, dimensionnement et câblage de l'installation."],["Périmètre","Projet d'installation photovoltaïque réalisé à l'échelle d'une maquette."],["Outils et normes","<span class='todo'>À compléter : logiciels et normes utilisés</span>"],["Livrables","Maquette fonctionnelle de l'installation."],["Résultats attendus","<span class='todo'>À compléter : production estimée, résultats</span>"]]},
+{t:"Banc de test automatisé",e:"SRT Microcéramique",v:"Vendôme",d:"Mai – août 2022",k:["Banc de test","Automatisation","Stage"],
+f:[["Rôle","Stagiaire : mise en place d'un banc de test automatisé et mise en service d'un dispositif de remplissage."],["Périmètre","Banc de test automatisé pour condensateurs et dispositif automatique de remplissage d'outillage."],["Outils et normes","<span class='todo'>À compléter : automate, logiciels</span>"],["Livrables","Banc de test automatisé et dispositif de remplissage automatique mis en service."],["Résultats attendus","<span class='todo'>À compléter : gains, temps de test</span>"]]}];
 const pg=document.getElementById('pg');
 projets.forEach((p,i)=>{const c=document.createElement('article');c.className='pc';c.style.transitionDelay=(i*.12)+'s';c.tabIndex=0;
-c.innerHTML='<div class="n">0'+(i+1)+'</div><h3>'+p.t+'</h3>'+p.k.map(x=>'<span class="tag">'+x+'</span>').join('')+'<br><span class="more">Voir le détail →</span>';
+c.innerHTML='<div class="n">0'+(i+1)+'</div><h3>'+p.t+'</h3>'+meta(p.e,p.v,p.d)+p.k.map(x=>'<span class="tag">'+x+'</span>').join('')+'<br><span class="more">Voir le détail →</span>';
 const o=()=>openP(i);c.addEventListener('click',o);c.addEventListener('keydown',e=>{if(e.key==='Enter')o()});pg.appendChild(c)});
 const md=document.getElementById('md'),mc=document.getElementById('mc');
-function openP(i){const p=projets[i];mc.innerHTML='<h3>'+p.t+'</h3>'+p.k.map(x=>'<span class="tag">'+x+'</span>').join('')+'<dl>'+p.d.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>'+(p.img?'<img src="'+p.img+'" alt="Schéma d\'architecture : machines, automates Siemens, IHM/SCADA, base de données, équipe d\'ingénierie">':'');md.classList.add('open');document.body.style.overflow='hidden'}
+function openP(i){const p=projets[i];mc.innerHTML='<h3>'+p.t+'</h3>'+meta(p.e,p.v,p.d)+p.k.map(x=>'<span class="tag">'+x+'</span>').join('')+'<dl>'+p.f.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>'+(p.img?'<img src="'+p.img+'" alt="Schéma d\'architecture : machines, automates Siemens, IHM/SCADA, base de données, équipe d\'ingénierie">':'');md.classList.add('open');document.body.style.overflow='hidden'}
 function closeP(){md.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('mx').onclick=closeP;md.addEventListener('click',e=>{if(e.target===md)closeP()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
-const sk=[["Automates",90],["IHM / supervision",85],["Gestion de projet",80],["Robotique & vision",75],["Énergie",75],["Conception CAO",70]];
-document.getElementById('rings').innerHTML=sk.map((s,i)=>'<div class="rg" style="transition-delay:'+(i*.12)+'s"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46" data-v="'+s[1]+'"/></svg><div class="v" data-n="'+s[1]+'">0%</div><p>'+s[0]+'</p></div>').join('');
-const fill=(id,l)=>document.getElementById(id).innerHTML=l.map((x,i)=>'<span class="chip" style="transition-delay:'+(i*.07)+'s">'+x+'</span>').join('');
-fill('c1',["Coordination de prestataires","Rédaction de spécifications","Validation et tests","Diagnostic technique","Formation des équipes","Communication","Esprit d'équipe"]);
-fill('c2',["TIA Portal","Unity Pro","Cognex In-Sight","Fanuc","ISA-101","ISA-95","Grafcet","SFC · Ladder · ST · C/C++","AutoCAD","SolidWorks","EasyEDA","LTspice · Multisim","Pack Office"]);
-const tl=[["Alternant Expert en Numérisation Industrielle (ENI)","Alternance en cours"],["Licence pro Automatisme, Robotique et Industrie du futur","IUT de Reims · 2024-2025"],["Automaticien / Robotique – Clarins","Troyes · 2024-2025"],["Technicien d'exploitation / Chef de quart – Dalkia Biomasse","Tours · 2022-2024"],["Mention complémentaire Technicien des Services à l'Énergie","Campus Dalkia, Lille · 2022-2023"],["BUT Génie Électrique et Informatique Industrielle","IUT de Tours · 2019-2022"],["Bac F2 Génie Électronique","Lycée Jean Fidèle Otando, Port-Gentil (Gabon) · 2018-2019"]];
-document.getElementById('tl').innerHTML=tl.map((x,i)=>'<div class="ti" style="transition-delay:'+(i*.15)+'s"><b>'+x[0]+'</b><br><span>'+x[1]+'</span></div>').join('');
-function counters(s){s.querySelectorAll('.fg').forEach(c=>{c.style.strokeDashoffset=289*(1-c.dataset.v/100)});s.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n;let v=0;const t=setInterval(()=>{v+=2;if(v>=n){v=n;clearInterval(t)}e.textContent=v+'%'},25)})}
+const CI={"Automatisme":"cpu","Robotique et vision":"tool","Programmation":"code","Électronique":"zap","Conception":"box","Énergie":"sun","Transversales":"users","Tous":"grid"};
+const cats=Object.keys(CI);
+const sk=[
+["Automatisme","TIA Portal","Programmation, configuration matérielle et supervision d'automates Siemens"],
+["Automatisme","Unity Pro","Programmation d'automates"],
+["Automatisme","Grafcet","Réalisation de Grafcets normalisés"],
+["Automatisme","API et IHM Siemens","Mise en œuvre d'automates et d'interfaces opérateur"],
+["Automatisme","ISA-101 · ISA-95","Normes d'IHM et d'intégration entreprise-production"],
+["Robotique et vision","Fanuc","Programmation de robots"],
+["Robotique et vision","Cognex In-Sight","Vision industrielle : contrôle qualité automatisé et suivi de production"],
+["Robotique et vision","Table dispensing XYZ","Programmation de table de dispensing"],
+["Programmation","SFC · Ladder","Langages d'automatisme"],
+["Programmation","ST","Texte structuré"],
+["Programmation","C / C++","Programmation"],
+["Programmation","Verilog","Description de circuits numériques"],
+["Électronique","Multisim","Simulation de circuits électroniques analogiques basée sur SPICE"],
+["Électronique","LTspice XVII","Simulation de circuits électroniques analogiques basée sur SPICE"],
+["Électronique","Isis · Quartus","CAO électronique : conception et simulation d'un système électronique complet"],
+["Électronique","EasyEDA","Conception et visualisation de circuits imprimés"],
+["Conception","SolidWorks","Conception assistée par ordinateur"],
+["Conception","AutoCAD","Dessin, conception et modélisation 2D et 3D"],
+["Énergie","Chaufferies et hydraulique","Généralités et exploitation d'installations"],
+["Énergie","Énergie solaire","Dimensionnement et câblage photovoltaïque"],
+["Énergie","Efficacité énergétique","Optimisation des consommations"],
+["Transversales","Gestion de projet","Planification, suivi des coûts et délais, pilotage d'équipes"],
+["Transversales","Coordination de prestataires","Lancement, organisation et suivi des livrables"],
+["Transversales","Rédaction de spécifications","Documents techniques et protocoles de tests"],
+["Transversales","Diagnostic technique","Analyse et diagnostic des installations"],
+["Transversales","Formation des équipes","Communication et formation des opérateurs"],
+["Transversales","Pack Office","Word, Excel (tableaux et graphiques), PowerPoint"]];
+const tabs=document.getElementById('tabs'),tiles=document.getElementById('tiles');
+function show(c){tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.c===c));
+tiles.innerHTML=sk.filter(s=>c==='Tous'||s[0]===c).map((s,i)=>'<div class="tile" tabindex="0" style="animation-delay:'+(i*.04)+'s"><div class="h">'+ic(CI[s[0]])+s[1]+'</div><small>'+s[2]+'</small></div>').join('')}
+cats.forEach(c=>{const b=document.createElement('button');b.className='tab';b.dataset.c=c;b.innerHTML=ic(CI[c])+c;b.onclick=()=>show(c);tabs.appendChild(b)});show('Tous');
+function counter(){const el=document.getElementById('cnt');let v=0;const n=sk.length;const t=setInterval(()=>{v++;el.textContent=v;if(v>=n)clearInterval(t)},50)}
+const tl=[
+["Coordinateur du projet de standardisation du core modèle IHM","Sanofi","Marcy-l'Étoile (Lyon)","Oct. 2026 – mars 2027"],
+["Expert en Numérisation Industrielle (alternance)","Pôle Formation UIMM Champagne-Ardenne","Reims","2025 – 2027"],
+["Licence pro Automatisme, Robotique et Industrie du futur","IUT de Reims","Reims","Sept. 2024 – juil. 2025"],
+["Automaticien / Robotique (alternance)","Clarins","Troyes","Sept. 2024 – juil. 2025"],
+["Technicien d'exploitation / Chef de quart","Dalkia Biomasse","Tours","Sept. 2022 – juil. 2024"],
+["Mention complémentaire Technicien des Services à l'Énergie","Campus Dalkia","Lille","Sept. 2022 – juin 2023"],
+["BUT Génie Électrique et Informatique Industrielle","IUT de Tours, département GEII","Tours","Sept. 2019 – août 2022"],
+["Bac F2 Génie Électronique","Lycée Technique Jean Fidèle Otando","Port-Gentil (Gabon)","Oct. 2018 – juil. 2019"]];
+document.getElementById('tl').innerHTML=tl.map((x,i)=>'<div class="ti" style="transition-delay:'+(i*.15)+'s"><b>'+x[0]+'</b>'+meta(x[1],x[2],x[3])+'</div>').join('');
 const secs=document.querySelectorAll('.rev');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!x.target.classList.contains('on')){x.target.classList.add('on');if(x.target.id==='competences')counters(x.target)}}),{threshold:.12});secs.forEach(s=>io.observe(s))}else{secs.forEach(s=>s.classList.add('on'));counters(document.getElementById('competences'))}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!x.target.classList.contains('on')){x.target.classList.add('on');if(x.target.id==='competences')counter()}}),{threshold:.12});secs.forEach(s=>io.observe(s))}else{secs.forEach(s=>s.classList.add('on'));counter()}
 document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.t);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'})}));
 const links=[...document.querySelectorAll('nav a')];
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let cur='';document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s.id});links.forEach(l=>l.classList.toggle('on',l.dataset.t===cur))});
